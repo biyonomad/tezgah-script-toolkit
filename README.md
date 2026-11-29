@@ -1,42 +1,14 @@
-# Tezgah Script Toolkit
+# Tezgah Script and Caption Toolkit
 
-A Swift command-line tool that previews script cues and preserves spoken text.
+This Swift package recovers the Tezgah teleprompter cue engine and original VTT/SRT caption parser and track-selection logic. It also retains the authorized YouTube caption request behind credential and transport protocols.
 
-## Problem
+## Use
 
-Production cues embedded in a script can obscure the spoken copy during rehearsal.
+Build with Swift 6. Run `swift run tezgah-script` for the cue preview or `swift run tezgah-script --captions < examples/demo.vtt` for timed caption JSON. Run `swift test` for Unicode, cue validation and the synthetic API retry.
 
-## Features
+## Integration boundary
 
-Known delivery markers and B-roll cues, emphasis spans, Unicode-safe ranges, and an optional cue display. Unknown bracketed text stays in the script.
-
-## Technology
-
-Swift 6, Foundation and Swift Package Manager.
-
-## Architecture
-
-`PrompterText.swift` splits text using the delivery cue grammar. The command reads a synthetic example or standard input and renders plain text.
-
-## Installation
-
-Use Swift 6 with Swift Testing support. Run `swift build` in this directory.
-
-## Demo
-
-Run `swift run tezgah-script` or `swift run tezgah-script --show-markers`.
-
-## Integrations and privacy
-
-Input is processed in memory and written to standard output. There are zero external package dependencies. This edition requires no account or service configuration.
-
-## Status and scope
-
-Demo edition. This is the native app’s script cue parser with a new command-line entry point. The larger studio app covers channel analytics, account connections, AI providers, publishing and a native UI. Those workflows are outside this edition. Cue labels follow the original Turkish and symbolic grammar.
-
-## Tests
-
-Run `swift test`. The regression covers cue visibility, Unicode and unknown brackets.
+The CLI works offline. Caption downloads require an application to supply its own appropriately scoped OAuth session and transport. The repository includes no sign-in flow or channel configuration. The wider studio’s UI, database, cover generation, publishing and channel analytics are outside this toolkit.
 
 ## License
 
